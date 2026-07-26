@@ -1,0 +1,64 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #070609;
+  color: #fff9fd;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+html[data-theme='light'] body {
+  background: #fff7fb;
+  color: #24131f;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(255, 79, 163, 0.28);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09060c;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-track {
+  background: #fff1f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#a76dff, #ff4fa3);
+  border: 2px solid #09060c;
+  border-radius: 999px;
+}
+
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  border-color: #fff1f8;
+}

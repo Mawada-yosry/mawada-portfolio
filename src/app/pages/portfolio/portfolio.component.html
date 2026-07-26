@@ -1,0 +1,399 @@
+<div class="site-shell">
+  <div class="scroll-progress"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="page-grid" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <button class="brand" type="button" (click)="scrollTo('home')" aria-label="Go to home">
+        {{ content.brand.shortName }}
+      </button>
+
+      <div class="nav-links" [class.open]="menuOpen">
+        <a href="#home" [class.active]="activeSection === 'home'" (click)="closeMenu()">Home</a>
+        <a href="#about" [class.active]="activeSection === 'about'" (click)="closeMenu()">About</a>
+        <a href="#education" [class.active]="activeSection === 'education'" (click)="closeMenu()">Education</a>
+        <a href="#skills" [class.active]="activeSection === 'skills'" (click)="closeMenu()">Skills</a>
+        <a href="#experience" [class.active]="activeSection === 'experience'" (click)="closeMenu()">Work</a>
+        <a href="#projects" [class.active]="activeSection === 'projects'" (click)="closeMenu()">Projects</a>
+        <a href="#contact" [class.active]="activeSection === 'contact'" (click)="closeMenu()">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-label]="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'">
+          <span class="theme-track">
+            <span class="theme-icon">☀</span>
+            <span class="theme-icon">☾</span>
+            <span class="theme-thumb" [class.light]="theme === 'light'"></span>
+          </span>
+        </button>
+
+        <button class="menu-button" type="button" (click)="toggleMenu()" [class.open]="menuOpen" aria-label="Toggle navigation menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <div class="availability">
+            <span class="availability-dot"></span>
+            {{ content.hero.availability }}
+          </div>
+
+          <p class="eyebrow">{{ content.hero.eyebrow }}</p>
+          <h1>{{ content.hero.title }} <span>{{ content.hero.highlight }}</span></h1>
+
+          <div class="role-line">
+            <span class="role-label">I’m a</span>
+            <strong>{{ typedRole }}</strong><i></i>
+          </div>
+
+          <p class="hero-description">
+            {{ content.hero.description }}
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-button" type="button" (click)="scrollTo('projects')">
+              {{ content.hero.primaryButton }}
+              <span>↗</span>
+            </button>
+            <button class="secondary-button" type="button" (click)="scrollTo('about')">
+              {{ content.hero.secondaryButton }}
+              <span>↓</span>
+            </button>
+          </div>
+
+          <div class="hero-proof">
+            <ng-container *ngFor="let stat of content.hero.stats; let last = last">
+              <div class="proof-item">
+                <strong>{{ stat.value }}</strong>
+                <span>{{ stat.label }}</span>
+              </div>
+              <div class="proof-line" *ngIf="!last"></div>
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="hero-visual portrait-showcase" data-reveal>
+          <div class="visual-halo"></div>
+          <div class="portrait-orbit portrait-orbit-one"></div>
+          <div class="portrait-orbit portrait-orbit-two"></div>
+
+          <div class="portrait-card">
+            <div class="portrait-topline">
+              <span>PORTFOLIO / 2026</span>
+              <i></i>
+              <span>OPEN TO WORK</span>
+            </div>
+
+            <div class="portrait-frame">
+              <img [src]="content.hero.imageUrl || 'profile-placeholder.svg'" [alt]="content.hero.imageAlt || content.brand.fullName" (error)="onImageError($event)">
+              <div class="portrait-shine"></div>
+              <div class="portrait-gradient"></div>
+              <div class="portrait-nameplate">
+                <small>Junior MEAN Stack Developer</small>
+                <strong>{{ content.brand.fullName }}</strong>
+              </div>
+            </div>
+
+            <div class="portrait-footer">
+              <div><span>Based in</span><strong>Egypt</strong></div>
+              <div><span>Core stack</span><strong>Angular · Node</strong></div>
+              <div class="portrait-status"><i></i><span>Available</span></div>
+            </div>
+          </div>
+
+          <div class="mini-code-card">
+            <div class="mini-code-head"><span></span><span></span><span></span><b>developer.ts</b></div>
+            <code><em>const</em> developer = &#123;<br>&nbsp;&nbsp;focus: <strong>'MEAN'</strong>,<br>&nbsp;&nbsp;quality: <strong>'clean code'</strong><br>&#125;;</code>
+          </div>
+
+          <div class="floating-chip chip-angular"><span>A</span> Angular</div>
+          <div class="floating-chip chip-node"><span>N</span> Node.js</div>
+          <div class="floating-chip chip-mongo"><span>M</span> MongoDB</div>
+          <div class="floating-chip chip-express"><span>E</span> Express</div>
+        </div>
+      </div>
+
+      <button class="scroll-cue" type="button" (click)="scrollTo('about')" aria-label="Scroll to about section">
+        <span>Scroll to explore</span>
+        <i></i>
+      </button>
+    </section>
+
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-number">01</span>
+          <div>
+            <p class="section-kicker">{{ content.about.kicker }}</p>
+            <h2>{{ content.about.heading }}</h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story glass-panel" data-reveal>
+            <p class="large-copy">{{ content.about.lead }}</p>
+            <p *ngFor="let paragraph of content.about.paragraphs">{{ paragraph }}</p>
+            <div class="signature">{{ content.about.signature }}</div>
+          </div>
+
+          <div class="value-grid">
+            <article class="value-card" *ngFor="let card of content.about.cards; let last = last" [class.wide]="last && content.about.cards.length % 2 === 1" data-reveal>
+              <span class="value-icon">{{ card.icon }}</span>
+              <div>
+                <h3>{{ card.title }}</h3>
+                <p>{{ card.description }}</p>
+              </div>
+              <span class="value-link">{{ card.technologies }}</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-number">02</span>
+          <div>
+            <p class="section-kicker">{{ content.education.kicker }}</p>
+            <h2>{{ content.education.heading }}</h2>
+          </div>
+        </div>
+
+        <div class="education-layout">
+          <div class="education-intro" data-reveal>
+            <p>{{ content.education.intro }}</p>
+            <div class="education-visual">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="education-center">
+                <span>CS</span>
+                <small>Learning<br>Building<br>Improving</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-item" *ngFor="let item of education; trackBy: trackByTitle" data-reveal>
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <span class="timeline-period">{{ item.period }}</span>
+                <h3>{{ item.degree }}</h3>
+                <h4>{{ item.place }}</h4>
+                <p>{{ item.description }}</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-number">03</span>
+          <div>
+            <p class="section-kicker">{{ content.skills.kicker }}</p>
+            <h2>{{ content.skills.heading }}</h2>
+          </div>
+        </div>
+
+        <div class="skills-layout">
+          <div class="stack-visual" data-reveal>
+            <div class="stack-core">
+              <span>MEAN</span>
+              <small>STACK</small>
+            </div>
+            <div class="stack-ring ring-one"></div>
+            <div class="stack-ring ring-two"></div>
+            <div class="stack-node node-one">M</div>
+            <div class="stack-node node-two">E</div>
+            <div class="stack-node node-three">A</div>
+            <div class="stack-node node-four">N</div>
+          </div>
+
+          <div class="skill-groups">
+            <article class="skill-group" *ngFor="let group of skillGroups; trackBy: trackByTitle" data-reveal>
+              <div class="skill-title">
+                <span>{{ group.number }}</span>
+                <h3>{{ group.title }}</h3>
+              </div>
+              <div class="skill-tags">
+                <span *ngFor="let skill of group.skills; trackBy: trackByValue">{{ skill }}</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-number">04</span>
+          <div>
+            <p class="section-kicker">{{ content.work.kicker }}</p>
+            <h2>{{ content.work.heading }}</h2>
+          </div>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience-card" *ngFor="let item of experience; let i = index; trackBy: trackByTitle" data-reveal>
+            <div class="experience-index">0{{ i + 1 }}</div>
+            <div class="experience-main">
+              <span class="timeline-period">{{ item.period }}</span>
+              <h3>{{ item.role }}</h3>
+              <h4>{{ item.company }}</h4>
+            </div>
+            <p>{{ item.description }}</p>
+            <div class="experience-tags">
+              <span *ngFor="let skill of item.tags; trackBy: trackByValue">{{ skill }}</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-heading projects-heading" data-reveal>
+          <div class="heading-left">
+            <span class="section-number">05</span>
+            <div>
+              <p class="section-kicker">{{ content.projects.kicker }}</p>
+              <h2>{{ content.projects.heading }}</h2>
+            </div>
+          </div>
+          <p class="heading-note">{{ content.projects.intro }}</p>
+        </div>
+
+        <div class="projects-list">
+          <article class="project-card" *ngFor="let project of projects; trackBy: trackByTitle" [class.featured]="project.featured" data-reveal>
+            <div class="project-preview" [ngClass]="project.preview" [class.clickable]="hasProjectLink(project)" [attr.role]="hasProjectLink(project) ? 'link' : null" [attr.tabindex]="hasProjectLink(project) ? 0 : null" (click)="openProject(project)" (keydown.enter)="openProject(project)">
+              <div class="preview-browser">
+                <div class="preview-top"><span></span><span></span><span></span><i></i></div>
+
+                <div class="real-project-preview" *ngIf="project.preview === 'store'">
+  <img
+    src="/images/projects/ecommerce-preview.png"
+    [alt]="project.title + ' project preview'"
+  >
+
+  <div class="real-project-overlay">
+    <div>
+      <small>LIVE FULL-STACK PROJECT</small>
+      <strong>{{ project.title }}</strong>
+    </div>
+
+    <span *ngIf="hasProjectLink(project)">
+      View Live Project ↗
+    </span>
+  </div>
+</div>
+
+                <div class="portfolio-screen" *ngIf="project.preview === 'portfolio'">
+                  <div class="portfolio-nav"><strong>M.Y</strong><span></span><span></span><span></span></div>
+                  <div class="portfolio-hero">
+                    <small>MEAN STACK DEVELOPER</small>
+                    <h4>Digital products<br><b>built with purpose.</b></h4>
+                    <button *ngIf="hasProjectLink(project)" type="button" (click)="openProject(project, $event)">Open project</button>
+                  </div>
+                  <div class="portfolio-cards"><i></i><i></i><i></i></div>
+                </div>
+
+                <div class="api-screen" *ngIf="project.preview === 'api'">
+                  <aside><strong>API</strong><span></span><span></span><span></span><span></span></aside>
+                  <div class="api-main">
+                    <div class="api-title"><small>GET</small><strong>/api/projects</strong></div>
+                    <div class="api-code">
+                      <span>&#123;</span>
+                      <span>&nbsp;&nbsp;"success": true,</span>
+                      <span>&nbsp;&nbsp;"data": [ ... ]</span>
+                      <span>&#125;</span>
+                    </div>
+                    <div class="api-status"><i></i> 200 OK <b>124 ms</b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-glow"></div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta">
+                <span>{{ project.number }}</span>
+<p>{{ project.type }}</p>              </div>
+              <h3>{{ project.title }}</h3>
+              <p class="project-description">{{ project.description }}</p>
+
+              <ul>
+                <li *ngFor="let feature of project.features; trackBy: trackByValue">{{ feature }}</li>
+              </ul>
+
+              <div class="project-stack">
+               <span *ngFor="let tech of project.technologies; trackBy: trackByValue">
+  {{ tech }}
+</span>
+              </div>
+
+              <div class="project-actions" *ngIf="project.liveUrl?.trim() || project.codeUrl?.trim()">
+                <a *ngIf="project.liveUrl?.trim()" [href]="normalizeExternalUrl(project.liveUrl)" target="_blank" rel="noopener noreferrer">
+                  Live preview <span>↗</span>
+                </a>
+                <a *ngIf="project.codeUrl?.trim()" [href]="normalizeExternalUrl(project.codeUrl)" target="_blank" rel="noopener noreferrer">
+                  Source code <span>⌘</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section final-cta">
+      <div class="container">
+        <div class="cta-panel" data-reveal>
+          <div class="cta-orb"></div>
+          <p class="section-kicker">{{ content.cta.kicker }}</p>
+          <h2>{{ content.cta.heading }}</h2>
+          <p>{{ content.cta.description }}</p>
+          <div class="cta-actions">
+            <a [href]="emailLink" class="primary-button">
+              {{ content.cta.buttonText }}
+              <span>↗</span>
+            </a>
+            <a *ngIf="content.socials.linkedin" [href]="normalizeExternalUrl(content.socials.linkedin)" class="secondary-button" target="_blank" rel="noopener noreferrer">LinkedIn <span>↗</span></a>
+            <a *ngIf="content.socials.github" [href]="normalizeExternalUrl(content.socials.github)" class="secondary-button" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <button class="brand footer-brand" type="button" (click)="scrollTo('home')">{{ content.brand.shortName }}</button>
+        <p>MEAN Stack Developer creating clear, responsive and scalable web experiences.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a *ngIf="content.socials.linkedin" [href]="normalizeExternalUrl(content.socials.linkedin)" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a *ngIf="content.socials.github" [href]="normalizeExternalUrl(content.socials.github)" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="copyright">© {{ currentYear }} {{ content.brand.fullName }}. All rights reserved.</p>
+    </div>
+  </footer>
+</div>

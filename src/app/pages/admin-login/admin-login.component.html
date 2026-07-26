@@ -1,0 +1,12 @@
+<main class="login-page">
+  <section class="login-card">
+    <div class="brand">M.Y</div>
+    <p>Portfolio Control Panel</p>
+    <h1>Admin Login</h1>
+    <label>Email<input type="email" [(ngModel)]="email"></label>
+    <label>Password<input type="password" [(ngModel)]="password" (keyup.enter)="login()"></label>
+    @if (error) { <span class="error">{{ error }}</span> }
+    <button type="button" (click)="login()" [disabled]="loading">{{ loading ? 'Signing in...' : 'Sign in' }}</button>
+    <a href="/">Back to portfolio</a>
+  </section>
+</main>

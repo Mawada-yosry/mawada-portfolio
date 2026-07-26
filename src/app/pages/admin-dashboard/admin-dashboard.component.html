@@ -1,0 +1,197 @@
+<main class="dashboard-page">
+  <aside>
+    <div class="brand">M.Y <span>Admin</span></div>
+    <nav>
+      @for (tab of tabs; track tab.id) {
+        <button type="button" [class.active]="activeTab === tab.id" (click)="activeTab = tab.id">{{ tab.label }}</button>
+      }
+    </nav>
+    <div class="aside-actions">
+      <a href="/" target="_blank">Open Portfolio ↗</a>
+      <button type="button" (click)="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <section class="dashboard-content">
+    <header>
+      <div><p>Portfolio CMS</p><h1>{{ tabs.find(tab => tab.id === activeTab)?.label }}</h1></div>
+      <div class="header-actions">
+        @if (message) { <span>{{ message }}</span> }
+        <button type="button" (click)="save()" [disabled]="saving">{{ saving ? 'Saving...' : 'Save Changes' }}</button>
+      </div>
+    </header>
+
+    @if (!backendConnected && !loading) {
+      <div class="connection-warning">
+        <strong>Backend disconnected</strong>
+        <span>Run MongoDB and the backend, then press Retry.</span>
+        <button type="button" (click)="loadContent()">Retry</button>
+      </div>
+    }
+
+    @if (loading) {
+      <div class="loading">Loading portfolio data...</div>
+    } @else {
+      @if (activeTab === 'general') {
+        <div class="panel">
+          <h2>Brand Information</h2>
+          <div class="grid two">
+            <label>Short Logo<input [(ngModel)]="content.brand.shortName"></label>
+            <label>Full Name<input [(ngModel)]="content.brand.fullName"></label>
+            <label>Email<input [(ngModel)]="content.brand.email"></label>
+            <label>Default Mode<select [(ngModel)]="content.theme.defaultMode"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+            <label>Primary Purple<input type="color" [(ngModel)]="content.theme.primary"></label>
+            <label>Deep Purple<input type="color" [(ngModel)]="content.theme.primaryDark"></label>
+            <label>Accent Pink<input type="color" [(ngModel)]="content.theme.accent"></label>
+          </div>
+        </div>
+      }
+
+      @if (activeTab === 'hero') {
+        <div class="panel">
+          <h2>Cover Content</h2>
+          <div class="grid two">
+            <label>Availability<input [(ngModel)]="content.hero.availability"></label>
+            <label>Eyebrow<input [(ngModel)]="content.hero.eyebrow"></label>
+            <label>Title<input [(ngModel)]="content.hero.title"></label>
+            <label>Highlighted Title<input [(ngModel)]="content.hero.highlight"></label>
+            <label class="full">Description<textarea [(ngModel)]="content.hero.description"></textarea></label>
+            <label>Primary Button<input [(ngModel)]="content.hero.primaryButton"></label>
+            <label>Secondary Button<input [(ngModel)]="content.hero.secondaryButton"></label>
+            <label class="full">Profile Image URL<input [(ngModel)]="content.hero.imageUrl" placeholder="profile-photo.jpg, hosted URL, or upload below"></label>
+            <label class="full">Profile Image Alt Text<input [(ngModel)]="content.hero.imageAlt"></label>
+            <label class="full image-upload">Upload Profile Photo<input type="file" accept="image/*" (change)="onProfileImageSelected($event)"><small>The image is resized automatically. Press Save Changes after choosing it.</small></label>
+          </div>
+          @if (content.hero.imageUrl) {
+            <div class="image-preview"><img [src]="content.hero.imageUrl" [alt]="content.hero.imageAlt || content.brand.fullName"><span>Profile photo preview</span></div>
+          }
+          <div class="subsection">
+            <div class="subsection-title"><h3>Animated Roles</h3><button type="button" (click)="addRole()">Add Role</button></div>
+            @for (role of content.hero.roles; track $index; let index = $index) {
+              <div class="array-row"><input [(ngModel)]="content.hero.roles[index]"><button type="button" class="danger" (click)="remove(content.hero.roles, index)">Delete</button></div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeTab === 'about') {
+        <div class="panel">
+          <h2>About Section</h2>
+          <div class="grid two">
+            <label>Kicker<input [(ngModel)]="content.about.kicker"></label>
+            <label>Heading<input [(ngModel)]="content.about.heading"></label>
+            <label class="full">Lead<textarea [(ngModel)]="content.about.lead"></textarea></label>
+            <label>Signature<input [(ngModel)]="content.about.signature"></label>
+          </div>
+          <div class="subsection">
+            <div class="subsection-title"><h3>Paragraphs</h3><button type="button" (click)="addAboutParagraph()">Add Paragraph</button></div>
+            @for (paragraph of content.about.paragraphs; track $index; let index = $index) {
+              <div class="array-row"><textarea [(ngModel)]="content.about.paragraphs[index]"></textarea><button type="button" class="danger" (click)="remove(content.about.paragraphs, index)">Delete</button></div>
+            }
+          </div>
+          <div class="subsection">
+            <div class="subsection-title"><h3>Service Cards</h3><button type="button" (click)="addAboutCard()">Add Card</button></div>
+            @for (card of content.about.cards; track $index; let index = $index) {
+              <article class="editor-card">
+                <div class="editor-card-title"><strong>Card {{ index + 1 }}</strong><button type="button" class="danger" (click)="remove(content.about.cards, index)">Delete</button></div>
+                <div class="grid two">
+                  <label>Icon<input [(ngModel)]="card.icon"></label><label>Title<input [(ngModel)]="card.title"></label>
+                  <label class="full">Description<textarea [(ngModel)]="card.description"></textarea></label>
+                  <label>Technologies<input [(ngModel)]="card.technologies"></label>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeTab === 'education') {
+        <div class="panel">
+          <div class="grid two">
+            <label>Kicker<input [(ngModel)]="content.education.kicker"></label><label>Heading<input [(ngModel)]="content.education.heading"></label>
+            <label class="full">Intro<textarea [(ngModel)]="content.education.intro"></textarea></label>
+          </div>
+          <div class="subsection">
+            <div class="subsection-title"><h3>Education Items</h3><button type="button" (click)="addEducation()">Add Education</button></div>
+            @for (item of content.education.items; track $index; let index = $index) {
+              <article class="editor-card">
+                <div class="editor-card-title"><strong>Education {{ index + 1 }}</strong><button type="button" class="danger" (click)="remove(content.education.items, index)">Delete</button></div>
+                <div class="grid two"><label>Period<input [(ngModel)]="item.period"></label><label>Degree<input [(ngModel)]="item.degree"></label><label>Place<input [(ngModel)]="item.place"></label><label class="full">Description<textarea [(ngModel)]="item.description"></textarea></label></div>
+              </article>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeTab === 'skills') {
+        <div class="panel">
+          <div class="grid two"><label>Kicker<input [(ngModel)]="content.skills.kicker"></label><label>Heading<input [(ngModel)]="content.skills.heading"></label></div>
+          <div class="subsection">
+            <div class="subsection-title"><h3>Skill Groups</h3><button type="button" (click)="addSkillGroup()">Add Group</button></div>
+            @for (group of content.skills.groups; track $index; let groupIndex = $index) {
+              <article class="editor-card">
+                <div class="editor-card-title"><strong>{{ group.title }}</strong><button type="button" class="danger" (click)="remove(content.skills.groups, groupIndex)">Delete Group</button></div>
+                <div class="grid two"><label>Number<input [(ngModel)]="group.number"></label><label>Group Title<input [(ngModel)]="group.title"></label></div>
+                <div class="subsection-title"><h4>Skills</h4><button type="button" (click)="addSkill(groupIndex)">Add Skill</button></div>
+                @for (skill of group.skills; track $index; let skillIndex = $index) {
+                  <div class="array-row"><input [(ngModel)]="group.skills[skillIndex]"><button type="button" class="danger" (click)="remove(group.skills, skillIndex)">Delete</button></div>
+                }
+              </article>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeTab === 'work') {
+        <div class="panel">
+          <div class="grid two"><label>Kicker<input [(ngModel)]="content.work.kicker"></label><label>Heading<input [(ngModel)]="content.work.heading"></label></div>
+          <div class="subsection">
+            <div class="subsection-title"><h3>Work Experience</h3><button type="button" (click)="addWork()">Add Experience</button></div>
+            @for (item of content.work.items; track $index; let itemIndex = $index) {
+              <article class="editor-card">
+                <div class="editor-card-title"><strong>{{ item.role }}</strong><button type="button" class="danger" (click)="remove(content.work.items, itemIndex)">Delete</button></div>
+                <div class="grid two"><label>Period<input [(ngModel)]="item.period"></label><label>Role<input [(ngModel)]="item.role"></label><label>Company<input [(ngModel)]="item.company"></label><label class="full">Description<textarea [(ngModel)]="item.description"></textarea></label></div>
+                <div class="subsection-title"><h4>Tags</h4><button type="button" (click)="addWorkTag(itemIndex)">Add Tag</button></div>
+                @for (tag of item.tags; track $index; let tagIndex = $index) {
+                  <div class="array-row"><input [(ngModel)]="item.tags[tagIndex]"><button type="button" class="danger" (click)="remove(item.tags, tagIndex)">Delete</button></div>
+                }
+              </article>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeTab === 'projects') {
+        <div class="panel">
+          <div class="grid two"><label>Kicker<input [(ngModel)]="content.projects.kicker"></label><label>Heading<input [(ngModel)]="content.projects.heading"></label><label class="full">Intro<textarea [(ngModel)]="content.projects.intro"></textarea></label></div>
+          <div class="subsection">
+            <div class="subsection-title"><h3>Projects</h3><button type="button" (click)="addProject()">Add Project</button></div>
+            @for (project of content.projects.items; track $index; let projectIndex = $index) {
+              <article class="editor-card">
+                <div class="editor-card-title"><strong>{{ project.title }}</strong><button type="button" class="danger" (click)="remove(content.projects.items, projectIndex)">Delete Project</button></div>
+                <div class="grid two">
+                  <label>Number<input [(ngModel)]="project.number"></label><label>Title<input [(ngModel)]="project.title"></label>
+                  <label>Type<input [(ngModel)]="project.type"></label><label>Preview<select [(ngModel)]="project.preview"><option value="store">Store</option><option value="portfolio">Portfolio</option><option value="api">API</option></select></label>
+                  <label>Live URL<input type="url" [(ngModel)]="project.liveUrl" placeholder="https://your-live-project.com"></label><label>Code URL<input type="url" [(ngModel)]="project.codeUrl" placeholder="https://github.com/username/repository"></label>
+                  <label class="checkbox"><input type="checkbox" [(ngModel)]="project.featured"> Featured Project</label>
+                  <label class="full">Description<textarea [(ngModel)]="project.description"></textarea></label>
+                </div>
+                <div class="columns">
+                  <div><div class="subsection-title"><h4>Features</h4><button type="button" (click)="addProjectFeature(projectIndex)">Add</button></div>@for (feature of project.features; track $index; let featureIndex = $index) { <div class="array-row"><input [(ngModel)]="project.features[featureIndex]"><button type="button" class="danger" (click)="remove(project.features, featureIndex)">×</button></div> }</div>
+                  <div><div class="subsection-title"><h4>Technologies</h4><button type="button" (click)="addProjectTechnology(projectIndex)">Add</button></div>@for (technology of project.technologies; track $index; let techIndex = $index) { <div class="array-row"><input [(ngModel)]="project.technologies[techIndex]"><button type="button" class="danger" (click)="remove(project.technologies, techIndex)">×</button></div> }</div>
+                </div>
+              </article>
+            }
+          </div>
+        </div>
+      }
+
+      @if (activeTab === 'cta') {
+        <div class="panel">
+          <h2>Call To Action</h2>
+          <div class="grid two"><label>Kicker<input [(ngModel)]="content.cta.kicker"></label><label>Heading<input [(ngModel)]="content.cta.heading"></label><label class="full">Description<textarea [(ngModel)]="content.cta.description"></textarea></label><label>Button Text<input [(ngModel)]="content.cta.buttonText"></label><label>LinkedIn<input type="url" [(ngModel)]="content.socials.linkedin" placeholder="https://www.linkedin.com/in/username"></label><label>GitHub<input type="url" [(ngModel)]="content.socials.github" placeholder="https://github.com/username"></label></div>
+        </div>
+      }
+    }
+  </section>
+</main>
